@@ -1,28 +1,55 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d14">
-  <title>Endless War — Quest Playtest</title>
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #090d14; color: #f1f5f9; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-    main { width: min(100%, 680px); padding: clamp(28px, 7vw, 64px); box-sizing: border-box; border: 1px solid #293445; border-radius: 20px; background: #101722; }
-    .eyebrow { color: #7dd3fc; text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; }
-    h1 { margin: 14px 0; font-size: clamp(2.5rem, 9vw, 5rem); line-height: .98; }
-    p { color: #bac6d6; line-height: 1.7; }
-    .status { margin-top: 28px; padding: 16px; border-left: 3px solid #fbbf24; background: #1b2027; }
-    a { color: #7dd3fc; }
-  </style>
-</head>
-<body>
-  <main>
-    <div class="eyebrow">Meta Quest browser playtest</div>
-    <h1>Endless War</h1>
-    <p>This playtest site is ready for the game build. The HTML, JavaScript, and game assets have not been added yet.</p>
-    <div class="status"><strong>Build not uploaded</strong><p>Upload the game’s existing <code>index.html</code> and its JavaScript/assets to this repository’s root. Then open this site in Meta Quest Browser and use the game’s Enter VR button.</p></div>
-    <p>WebXR play requires a secure HTTPS page and a Quest-compatible browser build.</p>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Endless War VR</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<style>
+body{margin:0;background:#28201a;color:#f1e7da;font:18px/1.5 system-ui,sans-serif;overflow:hidden}
+#m{position:fixed;inset:0;padding:clamp(24px,6vw,72px);box-sizing:border-box;overflow:auto;background:#28201af2}
+h1{font:400 clamp(64px,13vw,150px)/.85 "League Gothic",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+input,button{font:inherit;min-height:48px;padding:0 20px;border-radius:2px;border:1px solid #f1e7da55;background:#1b1511;color:inherit;box-sizing:border-box}
+input{min-width:0;width:220px}button{cursor:pointer;transition:background .3s,border-color .3s}
+button:hover{border-color:#f1e7da}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #f26d38;outline-offset:3px}
+.go{background:#f26d38;color:#1b1009;border-color:#f26d38;font-weight:600;min-height:56px;padding:0 32px}.go:hover{background:#ff8450}
+p{max-width:62ch;margin:0 0 14px}small{color:#cbbcaa;font-size:15px}a{color:inherit}
+#h{position:fixed;left:16px;bottom:12px;pointer-events:none}
+</style>
+<div id="m"><h1>Endless War</h1>
+<div class="row"><button id="vr" class="go" disabled>Play in VR</button><button id="flat" disabled>Play on screen</button><button id="cont" disabled hidden>Continue</button></div>
+<p id="load" role="status">Loading models…</p>
+<div class="row"><input id="who" aria-label="Pilot name" placeholder="Pilot name"><button id="login">Log in</button></div>
+<div class="row"><input id="code" aria-label="Save code" placeholder="Save code"><button id="export">Get my code</button><button id="import">Load code</button></div>
+<p id="who2" role="status"></p>
+<p><b>VR:</b> hold grip to grab the stick, throttle, levers and cranks. Touch all 3 switches to start. Y or ≡ opens the menu.</p>
+<p><b>Weapons:</b> right A fires a rocket or missile, right B drops a bomb, left X drops flares. Stop on the ground to rearm.</p>
+<p><b>Tank:</b> the turret only moves when you turn the left hand crank. The right crank raises the gun. A opens the hatch.</p>
+<p><b>On screen:</b> 1 2 3 switches, Space fires, M missile, B bomb, F flares, Esc menu, Enter select. Plane: arrows steer, W/S throttle. Tank: W/S and A/D drive, arrows turn the cranks, H opens the hatch.</p>
+<p><small>Tank based on <a href="https://sketchfab.com/3d-models/leclerc-azur-b6a58cbe330342adb615a11850e745d8">Leclerc AZUR</a> by Jeyhun1985, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Jet based on <a href="https://sketchfab.com/3d-models/f-22-raptor-fighter-jet-free-508de5c48845456bb033fb267ebe1d1e">F-22 Raptor</a> by bohmerang, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Both simplified for VR.</small></p></div>
+<div id="h"></div>
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+<script src="models.js"></script>
+<script src="hangar.js"></script>
+<script src="combat.js"></script>
+<script src="loader.js"></script>
+<script src="story.js"></script>
+<script src="space.js"></script>
+<script src="grit.js"></script>
+<script src="pipeline.js"></script>
+<script src="looks.js"></script>
+<script src="exciting.js"></script>
+<script src="fleet.js"></script>
+<script src="soldier.js"></script>
+<script src="config.js"></script>
+<script src="net.js"></script>
+<script>
+loadModels(mb=>{document.getElementById('load').textContent='Loading models: '+Math.min(100,Math.round(mb/6.6*100))+'%'}).then(ok=>{
+ document.getElementById('load').textContent=ok?'Ready':'The detailed models did not load, so the game will use simple shapes. Reload to try again.';
+ document.getElementById('vr').disabled=document.getElementById('flat').disabled=false;
+ const c=document.getElementById('cont');if(hasSave()){c.hidden=false;c.disabled=false}c.onclick=continueSave});
+</script></html>
+<script>
+// Lets the Quest app version go straight into VR when it opens.
+if(navigator.xr)navigator.xr.addEventListener('sessiongranted',()=>{const t=setInterval(()=>{const b=document.getElementById('vr');if(b&&!b.disabled){clearInterval(t);b.click()}},200)});
+</script>
